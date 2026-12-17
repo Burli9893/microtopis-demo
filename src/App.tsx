@@ -8,7 +8,7 @@ import LegalModal, { LegalTab } from './components/LegalModal';
 import MobileActionBar from './components/MobileActionBar';
 import ProductsSection from './components/ProductsSection';
 import StoreGallerySection from './components/StoreGallerySection';
-import { AutoPartCategory, COMPANY_INFO, PART_CATEGORIES } from './data/microtopData';
+import { AutoPartCategory, COMPANY_INFO } from './data/microtopData';
 import { useScrollProgress } from './hooks/useReveal';
 import { getLiveScheduleStatus } from './utils/schedule';
 
@@ -22,7 +22,7 @@ const DEFAULT_PREFS: CookiePreferences = {
 };
 
 export default function App() {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string>(PART_CATEGORIES[0].id);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('');
   const [legalTab, setLegalTab] = useState<LegalTab>(null);
   const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences>(DEFAULT_PREFS);
   const [showBanner, setShowBanner] = useState(false);
@@ -109,14 +109,29 @@ export default function App() {
 
       <footer className="border-t border-white/10 bg-carbon py-10 text-xs text-[#C9CDD4]">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">
-          <div className="space-y-1">
-            <p className="font-display text-sm font-bold text-white">
-              {COMPANY_INFO.legalName} · {COMPANY_INFO.city}
-            </p>
-            <p>
-              {COMPANY_INFO.mainAddress} · CUI {COMPANY_INFO.cui} · Tel.{' '}
-              {COMPANY_INFO.mainPhoneDisplay}
-            </p>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <a
+              href="#acasa"
+              aria-label="Înapoi sus — Micro Top Iași"
+              className="shrink-0 rounded-xl bg-white px-2.5 py-1.5 shadow-sm"
+            >
+              <img
+                src="./images/logo-clean.png"
+                alt="Micro Top Piese Auto Iași"
+                width={132}
+                height={33}
+                className="h-8 w-auto object-contain"
+              />
+            </a>
+            <div className="space-y-1">
+              <p className="font-display text-sm font-bold text-white">
+                {COMPANY_INFO.legalName} · {COMPANY_INFO.city}
+              </p>
+              <p>
+                {COMPANY_INFO.mainAddress} · CUI {COMPANY_INFO.cui} · Tel.{' '}
+                {COMPANY_INFO.mainPhoneDisplay}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

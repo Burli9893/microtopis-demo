@@ -161,7 +161,7 @@ export default function ProductsSection({
 
                 <div className="mt-4 flex items-center justify-end border-t border-border-stone/70 pt-3">
                   <a
-                    href="#contact"
+                    href="#formular-oferta"
                     onClick={() => onSelectCategory(cat)}
                     className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       selected

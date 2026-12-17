@@ -73,7 +73,7 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
           </a>
 
           <a
-            href="#contact"
+            href="#formular-oferta"
             className="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center justify-center rounded-lg bg-crimson px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
           >
             Cere ofertă

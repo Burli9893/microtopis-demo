@@ -74,7 +74,7 @@ export default function Hero({ scheduleStatus }: HeroProps) {
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
-              href="#contact"
+              href="#formular-oferta"
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-crimson px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 focus-visible:ring-offset-carbon sm:w-auto"
             >
               <span>Solicită piesă după VIN / talon</span>

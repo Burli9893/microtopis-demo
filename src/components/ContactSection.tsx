@@ -50,7 +50,8 @@ export default function ContactSection({
   }, [selectedCategoryId]);
 
   const selectedCategoryName =
-    PART_CATEGORIES.find((c) => c.id === selectedCategoryId)?.name ?? PART_CATEGORIES[0].name;
+    PART_CATEGORIES.find((c) => c.id === selectedCategoryId)?.name ??
+    'Piesă auto / Identificare după seria VIN';
 
   const activeMapLoc = LOCATIONS.find((l) => l.id === mapTarget) ?? LOCATIONS[0];
 
@@ -266,7 +267,10 @@ export default function ContactSection({
 
           {/* Right: Demo Quote / Contact Form */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-border-stone bg-sheet p-5 shadow-sm sm:p-7">
+            <div
+              id="formular-oferta"
+              className="scroll-mt-28 rounded-2xl border border-border-stone bg-sheet p-5 shadow-sm sm:p-7"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-stone pb-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-ink-main">
@@ -292,6 +296,7 @@ export default function ContactSection({
                     onChange={(e) => onSelectCategoryId(e.target.value)}
                     className="mt-1.5 block min-h-[46px] w-full rounded-xl border border-border-stone bg-alabaster px-3.5 py-2.5 text-sm text-ink-main focus:border-crimson focus:bg-sheet focus:outline-none"
                   >
+                    <option value="">Alege categoria de piesă (opțional)...</option>
                     {PART_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name}
