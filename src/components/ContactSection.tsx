@@ -180,9 +180,9 @@ export default function ContactSection({
                     </dd>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
-                  <a href={`mailto:${COMPANY_INFO.email}`} className="font-medium text-ink-main hover:text-crimson">
+                  <a href={`mailto:${COMPANY_INFO.email}`} className="break-all font-medium text-ink-main hover:text-crimson">
                     {COMPANY_INFO.email}
                   </a>
                 </div>
@@ -197,7 +197,7 @@ export default function ContactSection({
                   <button
                     type="button"
                     onClick={() => setMapTarget('magazin')}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                    className={`min-h-[36px] whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold ${
                       mapTarget === 'magazin'
                         ? 'bg-carbon text-white'
                         : 'bg-sheet text-ink-muted hover:text-ink-main'
@@ -208,7 +208,7 @@ export default function ContactSection({
                   <button
                     type="button"
                     onClick={() => setMapTarget('service')}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                    className={`min-h-[36px] whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold ${
                       mapTarget === 'service'
                         ? 'bg-carbon text-white'
                         : 'bg-sheet text-ink-muted hover:text-ink-main'
@@ -228,13 +228,13 @@ export default function ContactSection({
                     referrerPolicy="no-referrer-when-downgrade"
                     className="h-60 w-full border-0"
                   />
-                  <div className="flex items-center justify-between border-t border-border-stone px-4 py-2.5 text-xs text-ink-muted">
-                    <span>{activeMapLoc.address}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-stone px-4 py-2.5 text-xs text-ink-muted">
+                    <span className="break-words">{activeMapLoc.address}</span>
                     <a
                       href={activeMapLoc.mapsQueryUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-crimson-deep hover:underline"
+                      className="inline-flex shrink-0 items-center gap-1 font-semibold text-crimson-deep hover:underline"
                     >
                       Deschide în Maps
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -245,7 +245,7 @@ export default function ContactSection({
                 <div className="flex flex-col items-start justify-between gap-4 bg-carbon p-5 text-white sm:flex-row sm:items-center">
                   <div className="space-y-1">
                     <p className="inline-flex items-center gap-2 text-sm font-semibold">
-                      <ShieldCheck className="h-4 w-4 text-crimson" aria-hidden="true" />
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
                       Hartă externă protejată GDPR
                     </p>
                     <p className="text-xs leading-relaxed text-[#C9CDD4]">
@@ -255,7 +255,7 @@ export default function ContactSection({
                   <button
                     type="button"
                     onClick={onAllowMaps}
-                    className="inline-flex min-h-[42px] shrink-0 items-center rounded-xl bg-crimson px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-crimson-hover"
+                    className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center rounded-xl bg-crimson px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-crimson-hover sm:w-auto"
                   >
                     Încarcă harta
                   </button>

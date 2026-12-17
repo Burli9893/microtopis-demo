@@ -9,11 +9,11 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { href: '#categorii', label: 'Categorii piese' },
-  { href: '#despre', label: 'Despre noi' },
-  { href: '#locatii', label: 'Puncte de lucru' },
-  { href: '#galerie', label: 'Galerie magazin' },
-  { href: '#contact', label: 'Contact & Orar' },
+  { href: '#categorii', label: 'Piese', mobileLabel: 'Categorii piese' },
+  { href: '#despre', label: 'Despre', mobileLabel: 'Despre noi' },
+  { href: '#locatii', label: 'Locații', mobileLabel: 'Puncte de lucru' },
+  { href: '#galerie', label: 'Galerie', mobileLabel: 'Galerie magazin' },
+  { href: '#contact', label: 'Contact', mobileLabel: 'Contact & Orar' },
 ];
 
 export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) {
@@ -22,12 +22,12 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
   return (
     <header className="sticky top-0 z-40 border-b border-border-stone bg-sheet/95 backdrop-blur-md">
       {/* Transparent Demo indicator strip */}
-      <div className="border-b border-white/10 bg-carbon px-4 py-1.5 text-center text-xs text-[#E2E4E9]">
-        Concept demo redesenat pentru <span className="font-semibold text-white">microtopis.ro</span> ·
-        Catalog de prezentare (fără comandă online activă)
+      <div className="border-b border-white/10 bg-carbon px-3 py-1.5 text-center text-xs leading-snug text-[#E2E4E9] sm:px-4">
+        Concept demo pentru <span className="font-semibold text-white">microtopis.ro</span> ·
+        Prezentare piese auto Iași
       </div>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-nowrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <a
           href="#acasa"
           className="flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
@@ -37,26 +37,26 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
             alt="Micro Top Piese Auto Iași"
             width={185}
             height={46}
-            className="h-10 w-auto object-contain sm:h-11"
+            className="h-9 w-auto object-contain sm:h-10"
           />
         </a>
 
-        <nav aria-label="Meniu principal" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Meniu principal" className="hidden items-center gap-5 lg:flex xl:gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded text-sm font-medium text-ink-muted transition-colors hover:text-ink-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+              className="shrink-0 whitespace-nowrap rounded text-sm font-medium text-ink-muted transition-colors hover:text-ink-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <div className="hidden items-center gap-2 rounded-full border border-border-stone bg-alabaster px-3 py-1.5 text-xs font-medium text-ink-main xl:inline-flex">
+        <div className="flex shrink-0 flex-nowrap items-center gap-2">
+          <div className="hidden shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-border-stone bg-alabaster px-3 py-1.5 text-xs font-medium text-ink-main xl:inline-flex">
             <span
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 shrink-0 rounded-full ${
                 scheduleStatus.isOpen ? 'bg-open-green' : 'bg-crimson'
               }`}
               aria-hidden="true"
@@ -66,15 +66,15 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
 
           <a
             href={COMPANY_INFO.mainPhoneHref}
-            className="hidden min-h-[42px] items-center gap-1.5 rounded-lg border border-border-stone bg-alabaster px-3.5 py-2 text-sm font-semibold text-ink-main transition-colors hover:border-crimson/50 hover:bg-sheet sm:inline-flex"
+            className="hidden min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-border-stone bg-alabaster px-3 py-2 text-sm font-semibold text-ink-main transition-colors hover:border-crimson/50 hover:bg-sheet sm:inline-flex"
           >
-            <Phone className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 shrink-0 text-crimson" aria-hidden="true" />
             <span className="tabular-data">{COMPANY_INFO.mainPhoneDisplay}</span>
           </a>
 
           <a
             href="#contact"
-            className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2"
+            className="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center justify-center rounded-lg bg-crimson px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
           >
             Cere ofertă
           </a>
@@ -84,7 +84,7 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Închide meniul' : 'Deschide meniul'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-stone text-ink-main transition-colors hover:bg-alabaster lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-stone text-ink-main transition-colors hover:bg-alabaster lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -113,7 +113,7 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
                 onClick={() => setMobileOpen(false)}
                 className="flex min-h-[48px] items-center justify-between text-base font-medium text-ink-main transition-colors hover:text-crimson"
               >
-                <span>{link.label}</span>
+                <span>{link.mobileLabel}</span>
               </a>
             ))}
           </div>

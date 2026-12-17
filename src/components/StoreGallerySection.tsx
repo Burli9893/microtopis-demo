@@ -53,7 +53,11 @@ export default function StoreGallerySection() {
             </p>
           </div>
 
-          <div role="tablist" aria-label="Filtrează galeria magazinelor" className="flex flex-wrap gap-2">
+          <div
+            role="tablist"
+            aria-label="Filtrează galeria magazinelor"
+            className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
+          >
             {GALLERY_FILTERS.map((f) => {
               const active = filter === f.id;
               return (
@@ -66,7 +70,7 @@ export default function StoreGallerySection() {
                     setFilter(f.id);
                     setActiveIndex(null);
                   }}
-                  className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                     active
                       ? 'bg-carbon text-white'
                       : 'border border-border-stone bg-alabaster text-ink-muted hover:text-ink-main'

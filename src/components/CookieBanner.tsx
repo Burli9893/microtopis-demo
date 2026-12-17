@@ -63,7 +63,7 @@ export default function CookieBanner({
       {openBanner && !openSettings ? (
         <aside
           aria-label="Preferințe cookie-uri"
-          className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-4xl rounded-2xl border border-white/15 bg-carbon/95 p-4 text-white shadow-2xl backdrop-blur-md sm:bottom-5 sm:p-5"
+          className="fixed inset-x-3 bottom-[76px] z-50 mx-auto max-w-4xl rounded-2xl border border-white/15 bg-carbon/95 p-4 text-white shadow-2xl backdrop-blur-md sm:bottom-5 sm:p-5"
         >
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div className="flex items-start gap-3">

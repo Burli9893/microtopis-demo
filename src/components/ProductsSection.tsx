@@ -20,6 +20,24 @@ const FILTER_TABS: Array<{ id: ProductGroup; label: string }> = [
   { id: 'caroserie', label: 'Faruri, Caroserie & Roți' },
 ];
 
+const VIN_STEPS = [
+  {
+    step: '1',
+    title: 'Spune modelul sau seria VIN',
+    detail: 'Ne transmiți seria de șasiu din talon ca să evităm nepotrivirile.',
+  },
+  {
+    step: '2',
+    title: 'Verificăm stocul în Iași',
+    detail: 'Confirmăm disponibilitatea din magazin și depozitele Poitiers / Chișinăului.',
+  },
+  {
+    step: '3',
+    title: 'Ridici sau montezi în service',
+    detail: 'Ridicare din Bd. Nicolae Iorga nr. 1–2 sau montaj programat în Bucium nr. 3.',
+  },
+];
+
 export default function ProductsSection({
   selectedCategoryId,
   onSelectCategory,
@@ -60,8 +78,26 @@ export default function ProductsSection({
           ))}
         </div>
 
+        {/* 3-Step VIN-to-Pickup Process Strip */}
+        <ol
+          aria-label="Cum comanzi piese auto la Micro Top Iași"
+          className="mt-10 grid divide-y divide-border-stone overflow-hidden rounded-2xl border border-border-stone bg-alabaster md:grid-cols-3 md:divide-x md:divide-y-0"
+        >
+          {VIN_STEPS.map((item) => (
+            <li key={item.step} className="flex items-start gap-3.5 p-4 sm:p-5">
+              <span className="tabular-data inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-carbon text-xs font-bold text-white">
+                {item.step}
+              </span>
+              <div>
+                <p className="font-display text-sm font-bold text-ink-main">{item.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-muted">{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
         {/* Filter Header */}
-        <div className="mt-14 flex flex-col justify-between gap-6 border-b border-border-stone pb-6 lg:flex-row lg:items-end">
+        <div className="mt-12 flex flex-col justify-between gap-5 border-b border-border-stone pb-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink-main sm:text-4xl">
               Categorii principale de piese și consumabile
@@ -72,7 +108,11 @@ export default function ProductsSection({
             </p>
           </div>
 
-          <div role="tablist" aria-label="Filtrează categoriile de piese" className="flex flex-wrap gap-2">
+          <div
+            role="tablist"
+            aria-label="Filtrează categoriile de piese"
+            className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
+          >
             {FILTER_TABS.map((t) => {
               const active = group === t.id;
               return (
@@ -82,7 +122,7 @@ export default function ProductsSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setGroup(t.id)}
-                  className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                     active
                       ? 'bg-carbon text-white'
                       : 'border border-border-stone bg-alabaster text-ink-muted hover:border-ink-main hover:text-ink-main'

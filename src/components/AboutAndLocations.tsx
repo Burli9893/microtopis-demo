@@ -106,6 +106,14 @@ export default function AboutAndLocations() {
           >
             {LOCATIONS.map((loc) => {
               const active = loc.id === activeLocation.id;
+              const compactLabel =
+                loc.id === 'magazin'
+                  ? 'Magazin Iorga'
+                  : loc.id === 'service'
+                    ? 'Service Bucium'
+                    : loc.id === 'poitiers'
+                      ? 'Depozit Poitiers'
+                      : 'Depozit Chișinău';
               return (
                 <button
                   key={loc.id}
@@ -113,13 +121,13 @@ export default function AboutAndLocations() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveLocId(loc.id)}
-                  className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`min-h-[44px] whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                     active
                       ? 'bg-crimson text-white'
                       : 'border border-border-stone bg-sheet text-ink-main hover:border-ink-muted'
                   }`}
                 >
-                  {loc.label}
+                  {compactLabel}
                 </button>
               );
             })}
